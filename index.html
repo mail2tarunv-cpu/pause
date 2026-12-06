@@ -29,12 +29,9 @@
 (()=>{'use strict';
 const ROWS=6,COLS=22,TOTAL=132;
 const presets=[
-{title:'Chromatic pause',subtitle:'Physical board color study',message:['🟦 🟨 🟧 🟦 🟨 🟧 🟦 🟨 🟧 🟦 🟨 ',' 🟩 🟥 🟪 🟩 🟥 🟪 🟩 🟥 🟪 🟩 🟥','🟧    LESS SCREEN     🟦','🟩     MORE LIFE      🟥','🟨 🟧 🟦 🟨 🟧 🟦 🟨 🟧 🟦 🟨 🟧 ',' 🟪 🟩 🟥 🟪 🟩 🟥 🟪 🟩 🟥 🟪 🟩'].join('\n')},
+{title:'Social nudge',subtitle:'Instagram screen time and an offline break',message:'INSTAGRAM\nSCREEN TIME\n🟥 40 MINS 🟥',frames:['GO TOUCH GRASS','TAKE A WALK']},
 {title:'Screen time',subtitle:'Illustrative usage snapshot',message:'TODAY ON YOUR PHONE\n\n3 HOURS 24 MINUTES\n\nHOW DID IT FEEL?'},
-{title:'Social nudge',subtitle:'More direct, but still kind',message:'YOUR 15 MINUTE BREAK\nTURNED INTO 40.\n\nREADY TO STEP AWAY?'},
 {title:'Creative-work break',subtitle:'Low-pressure reminder',message:'YOU HAVE BEEN MAKING\nTHINGS FOR A WHILE.\n\nSTRETCH BREAK?'},
-{title:'Gentle invitation',subtitle:'A moment away from screens',message:'THE WORLD OUTSIDE\nYOUR SCREEN IS STILL\nWAITING FOR YOU.'},
-{title:'Color study',subtitle:'A full board color test',message:'🟥🟧🟨🟩🟦🟪\n\nSOMETHING DIFFERENT\n\n🟥🟧🟨🟩🟦🟪'}
 ];
 const colorTokens={'🟥':'red','🟧':'orange','🟨':'yellow','🟩':'green','🟦':'blue','🟪':'violet','⬜':'white'};
 const glyphs=[' ','A','E','I','O','U','R','S','T','1','2','3','4','5','6','7','8','9','0','.',',','?','!','-','+',':','/','&','@'];
@@ -52,17 +49,19 @@ let audioContext=null;function clickSound(){if(!config.sound)return;try{audioCon
 function flipOne(idx,next,token){if(token!==generation)return;const el=tiles[idx],prev=current[idx];if(prev===next)return;const doAnimate=config.animation&&!matchMedia('(prefers-reduced-motion: reduce)').matches;if(!doAnimate){setTile(el,next);current[idx]=next;return}
 const options=Array.from(new Set([...glyphs,prev,next]));let hops=Math.min(5,Math.max(2,Math.floor(Math.random()*4)+2)),step=0;
 function tick(){if(token!==generation)return;const intermediate=step===hops-1?next:options[Math.floor(Math.random()*options.length)];const flip=document.createElement('span');flip.className='flip';const g=document.createElement('span');g.className='glyph';g.textContent=colorTokens[current[idx]]?'':current[idx];flip.append(g);el.append(flip);el.classList.add('flipping');clickSound();setTimeout(()=>{if(token!==generation)return;setTile(el,intermediate);current[idx]=intermediate;step++;if(step<hops)setTimeout(tick,config.speed==='slow'?90:config.speed==='fast'?10:40)},config.speed==='slow'?180:config.speed==='fast'?80:125)}tick()}
-function display(text,animate=true){const next=format(text);generation++;const token=generation;if(!animate){next.forEach((char,i)=>{setTile(tiles[i],char);current[i]=char});return}next.forEach((char,i)=>{const delay=config.speed==='slow'?i*7:config.speed==='fast'?i*1.3:i*3;setTimeout(()=>flipOne(i,char,token),delay)});persist('message',text)}
+let sceneTimers=[];
+function display(text,animate=true){sceneTimers.forEach(clearTimeout);sceneTimers=[];const next=format(text);generation++;const token=generation;if(!animate){next.forEach((char,i)=>{setTile(tiles[i],char);current[i]=char});return}next.forEach((char,i)=>{const delay=config.speed==='slow'?i*7:config.speed==='fast'?i*1.3:i*3;setTimeout(()=>flipOne(i,char,token),delay)});persist('message',text)}
 function openPanel(type){document.getElementById('panelTitle').textContent=type==='settings'?'Board settings':type==='scenes'?'Explore scenes':'Write a message';['compose','settings','scenes'].forEach(n=>document.getElementById(n+'Panel').classList.toggle('hidden',n!==type));overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');if(type==='compose')setTimeout(()=>document.getElementById('messageInput').focus(),100)}
 function closePanel(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')}
-function listPresets(target){const el=document.getElementById(target);presets.forEach((p,i)=>{const button=document.createElement('button');button.className='preset';button.innerHTML='<strong></strong><small></small>';button.querySelector('strong').textContent=p.title;button.querySelector('small').textContent=p.subtitle;button.onclick=()=>{display(p.message);document.getElementById('messageInput').value=p.message;updateCount();closePanel()};el.append(button)})}
+function playScene(p){display(p.message);if(p.frames){const frames=p.frames.slice();const advance=()=>{const next=frames.shift();if(next===undefined)return;display(next);if(frames.length)sceneTimers.push(setTimeout(advance,4200));};sceneTimers.push(setTimeout(advance,4200));}}
+function listPresets(target){const el=document.getElementById(target);presets.forEach((p,i)=>{const button=document.createElement('button');button.className='preset';button.innerHTML='<strong></strong><small></small>';button.querySelector('strong').textContent=p.title;button.querySelector('small').textContent=p.subtitle;button.onclick=()=>{playScene(p);document.getElementById('messageInput').value=p.message;updateCount();closePanel()};el.append(button)})}
 function updateCount(){document.getElementById('count').textContent=Array.from(chunks(document.getElementById('messageInput').value).join('')).length+' / 132'}
 listPresets('composePresets');listPresets('scenesList');
 document.getElementById('composeBtn').onclick=document.getElementById('composeTop').onclick=()=>openPanel('compose');
 document.getElementById('settingsTop').onclick=()=>openPanel('settings');document.getElementById('presetsBtn').onclick=()=>openPanel('scenes');
 document.getElementById('closePanel').onclick=closePanel;overlay.addEventListener('click',e=>{if(e.target===overlay)closePanel()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePanel();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}});
 document.getElementById('messageInput').addEventListener('input',updateCount);document.getElementById('sendBtn').onclick=()=>{const v=document.getElementById('messageInput').value.trim();if(v){display(v);closePanel()}};
-document.getElementById('shuffleBtn').onclick=()=>{display(presets[Math.floor(Math.random()*presets.length)].message)};
+document.getElementById('shuffleBtn').onclick=()=>{playScene(presets[Math.floor(Math.random()*presets.length)])};
 document.getElementById('fullscreenBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{document.getElementById('app').classList.toggle('fullscreen')}};
 document.addEventListener('fullscreenchange',()=>document.getElementById('app').classList.toggle('fullscreen',!!document.fullscreenElement));
 document.getElementById('soundToggle').checked=config.sound;document.getElementById('animationToggle').checked=config.animation;document.getElementById('speedSelect').value=config.speed;
