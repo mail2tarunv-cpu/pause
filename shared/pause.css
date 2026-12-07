@@ -626,3 +626,34 @@ body{background:var(--bg)}
 .onboarding-page.phone-shell .onboarding-shell{transform:none;width:100%;height:min(650px,calc(100dvh - 86px));padding:0}
 .onboarding-page.phone-shell .welcome-visual{height:190px}
 @media(max-width:480px){.onboarding-page{padding:62px 20px 20px}.setup-brand{top:22px;left:20px}.onboarding-page .onboarding-shell{height:min(650px,calc(100dvh - 82px))}.onboarding-page .welcome-title{font-size:2.2rem!important}.onboarding-page .app-bucket{padding:7px}.onboarding-page .sort-app-name{font-size:.69rem}.onboarding-page .sort-app-name small{font-size:.65rem}.onboarding-page .onboard-footer{justify-content:flex-end}}
+
+
+/* Generated artwork integration and responsive setup. */
+.onboarding-page{box-sizing:border-box;min-width:0;min-height:100svh}
+.onboarding-page .onboarding-shell{min-width:0}
+.onboarding-page .onboarding-content{min-width:0;overflow-x:hidden}
+.onboarding-page .welcome-visual{height:clamp(170px,30vh,270px);background:transparent;overflow:visible;margin:0 0 24px}
+.onboarding-page .welcome-photo{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center}
+.onboarding-page .welcome-photo[hidden]{display:none}
+.onboarding-page .generated-connect{height:clamp(180px,30vh,260px);min-height:0;position:relative;display:grid;place-items:center;overflow:visible;background:transparent;border:0;margin:0 0 22px;padding:0 0 14px;box-sizing:border-box}
+.connect-artwork{width:100%;height:100%;max-height:100%;object-fit:contain;display:block}
+.generated-connect .connect-dots{position:absolute;bottom:0;left:50%;transform:translateX(-50%);opacity:0;transition:opacity .2s}
+.generated-connect.is-connecting .connect-dots{opacity:1}
+.generated-connect.is-connecting .connect-artwork,.generated-connect.is-connecting .phone-connect-composition{animation:setup-art-breathe 1s ease-in-out infinite alternate}
+@keyframes setup-art-breathe{to{opacity:.72;transform:translateY(-3px)}}
+.phone-connect-composition{width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:12px}
+.phone-connect-composition .connect-device{width:62px;height:110px;border:2px solid #444640;border-radius:15px;box-shadow:0 7px 15px #292A2718;background:linear-gradient(145deg,#F0E3D7,#F3F4EF);flex:none}
+.phone-connect-composition .connect-device svg{width:30px;height:30px}
+.phone-connect-composition img{display:block;max-width:75%;width:280px;height:100%;object-fit:contain}
+.setup-art{display:none;pointer-events:none}
+.setup-art img{width:100%;max-height:390px;display:block;object-fit:contain}
+.setup-art span{display:block;margin-top:8px;font-size:10px;letter-spacing:.04em;color:#81837A;text-align:center}
+@media(min-width:1280px){.onboarding-page:not(.phone-shell)[data-setup-step="2"],.onboarding-page:not(.phone-shell)[data-setup-step="3"],.onboarding-page:not(.phone-shell)[data-setup-step="4"]{display:grid;grid-template-columns:190px minmax(0,520px) minmax(0,350px);gap:clamp(24px,3vw,54px);align-items:center;justify-content:center}.onboarding-page:not(.phone-shell)[data-setup-step="2"] .setup-rail,.onboarding-page:not(.phone-shell)[data-setup-step="3"] .setup-rail,.onboarding-page:not(.phone-shell)[data-setup-step="4"] .setup-rail{position:static;transform:none;width:auto}.onboarding-page:not(.phone-shell)[data-setup-step="2"] .onboarding-shell,.onboarding-page:not(.phone-shell)[data-setup-step="3"] .onboarding-shell,.onboarding-page:not(.phone-shell)[data-setup-step="4"] .onboarding-shell{transform:none;width:100%}.onboarding-page:not(.phone-shell) .setup-art{display:block;min-width:0;align-self:center}}
+@media(max-width:999px){.onboarding-page .onboarding-shell{width:min(100%,520px);transform:none}.onboarding-page .welcome-visual{height:clamp(140px,27vh,230px)}}
+.onboarding-page.phone-shell .welcome-visual{height:clamp(130px,26svh,210px)}
+.onboarding-page.phone-shell .generated-connect{height:clamp(140px,26svh,215px)}
+.onboarding-page.phone-shell .onboard-footer{padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(max-width:480px){.onboarding-page,.onboarding-page.phone-shell{padding-inline:clamp(14px,4vw,24px);padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}.onboarding-page .onboarding-shell,.onboarding-page.phone-shell .onboarding-shell{height:min(650px,calc(100dvh - 86px));width:100%;max-width:100%;min-height:0}.onboarding-page .onboarding-content{flex:1;overflow-y:auto;overscroll-behavior:contain}.onboarding-page .onboard-footer{flex-shrink:0;justify-content:flex-end;gap:8px}.onboarding-page .onboard-footer .btn{min-height:44px}.onboarding-page .sort-move{min-width:32px;min-height:44px}.onboarding-page .sort-meta{flex-wrap:wrap}.onboarding-page .sort-meta strong{margin-right:0}.onboarding-page .sort-meta span:last-child{margin-left:auto}.onboarding-page .welcome-title{font-size:clamp(1.8rem,8vw,2.2rem)!important}}
+@media(max-width:360px){.onboarding-page .sort-buckets,.onboarding-page .reminder-buckets{grid-template-columns:1fr}.onboarding-page .app-bucket{min-height:100px}.onboarding-page .sort-app{min-height:48px}.onboarding-page .sort-app-name{font-size:.77rem}.onboarding-page .sort-app-name small{font-size:.7rem}.onboarding-page .welcome-visual{height:155px}.phone-connect-composition{gap:7px}.phone-connect-composition .connect-device{width:47px;height:86px}.phone-connect-composition img{max-width:74%}}
+@media(max-height:570px){.onboarding-page,.onboarding-page.phone-shell{align-items:flex-start;padding-top:54px}.onboarding-page .onboarding-shell,.onboarding-page.phone-shell .onboarding-shell{height:calc(100dvh - 72px)}.onboarding-page .welcome-visual,.onboarding-page .generated-connect{height:135px;margin-bottom:12px}.onboarding-page .onboard-footer{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.generated-connect.is-connecting .connect-artwork,.generated-connect.is-connecting .phone-connect-composition{animation:none}}
