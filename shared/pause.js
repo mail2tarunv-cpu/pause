@@ -105,7 +105,7 @@ return `<div class="category-summary" aria-label="Usage by category"><div class=
 function categoryGroup(c,body){return `<div class="category-group"><div class="category-group-title">${icon(categoryIcon(c))}<h3>${categoryName(c)}</h3></div>${body}</div>`;}
 const scopeLabel=()=>deviceScope==="all"?"All devices":deviceScope==="mac"?"Mac":"iPhone";
 const fmtParts=n=>({h:Math.floor(n/60),m:Math.round(n%60)});
-const hobbyIcon=h=>/read|book/i.test(h?.name||"")?"book-open":/walk|run/i.test(h?.name||"")?"footprints":/music|guitar/i.test(h?.name||"")?"music":/sketch|draw|paint/i.test(h?.name||"")?"pencil":/cook/i.test(h?.name||"")?"cooking-pot":/rest|sleep/i.test(h?.name||"")?"coffee":"leaf";
+const hobbyIcon=h=>/read|book/i.test(h?.name||"")?"book-open":/walk|run/i.test(h?.name||"")?"footprints":/music|guitar/i.test(h?.name||"")?"music":/sketch|draw|paint/i.test(h?.name||"")?"pencil":/cook/i.test(h?.name||"")?"cooking-pot":/photo|camera/i.test(h?.name||"")?"camera":/rest|sleep/i.test(h?.name||"")?"coffee":"leaf";
 function scopeControl(){
 return '<div class="device-filter" role="group" aria-label="Filter activity by device">'+[["all","All devices","layers"],["mac","Mac","laptop"],["phone","iPhone","smartphone"]].map(([v,l,i])=>`<button type="button" data-scope="${v}" aria-pressed="${deviceScope===v}">${icon(i)}<span>${l}</span></button>`).join("")+'</div>';
 }
@@ -144,7 +144,7 @@ function statusTag(){
 return `<span class="status-tag" aria-label="Sample data, ${!state.tracking?"tracking paused":state.paused?"reminder previews paused":"reminder previews enabled"}"><span class="status-dot ${state.paused?"dim":""}"></span>${!state.tracking?"Tracking paused":state.paused?"Reminders paused":"Sample activity"}</span>`;
 }
 function shell(content){
-const brand=`<a class="brand" href="${device==="phone"?"/phone/":"/mac/"}" data-view="today"><span class="brand-mark">P.</span><span class="brand-word">PAUSE</span></a>`;
+const brand=`<a class="brand" href="${device==="phone"?"/phone/":"/mac/"}" data-view="today"><span class="brand-word">PAUSE</span></a>`;
 const nav=`${navButton("today","Today","house")}${navButton("plan","My plan","calendar-days")}${navButton("settings","Settings","settings")}`;
 if(device==="phone")return `<div class="phone-shell"><header class="topbar">${brand}<div class="topbar-right">${statusTag()}</div></header><main class="main" id="main" tabindex="-1">${content}</main><nav class="phone-bottom" aria-label="Main navigation">${nav}</nav></div>`;
 return `<div class="app-layout"><aside class="sidebar">${brand}<div class="side-label">Workspace</div><nav class="nav" aria-label="Main navigation">${nav}</nav><div class="side-footer"><a href="/phone/" target="_blank" rel="noopener">View mobile version</a></div></aside><div class="workspace"><header class="topbar"><div class="topbar-left">PAUSE <span aria-hidden="true">/</span> <span class="current">${state.view==="today"?"Today":state.view==="plan"?"My plan":state.view==="activity"?"Activity":"Settings"}</span></div><div class="topbar-right"><button class="icon-button" data-action="menubar" aria-label="Preview Mac menu bar">${icon("panel-top")}</button>${statusTag()}</div></header><main class="main" id="main" tabindex="-1">${content}</main></div></div>`;
@@ -207,7 +207,7 @@ return choices.map(([key,c])=>{const app=getApp(c.appId),title=c.kind==="break"?
 return `<div class="preview-banner"><span><strong>${title}</strong> · ${key!=="global"&&app?esc(app.name)+" · ":""}Until ${new Date(c.until).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}</span><button class="text-action" data-action="undo" data-id="${esc(key)}">Undo</button></div>`;}).join("");
 }
 function today(){
-const hobby=nextHobby(),apps=state.apps.filter(a=>deviceScope==="all"||used(a)>0);
+const apps=state.apps.filter(a=>deviceScope==="all"||used(a)>0);
 const nextAlert=chooseTarget();const over=nextAlert?[nextAlert]:[];
 return header("Today",currentDate(),scopeControl())+choiceBanner()+
 `<div class="hero-grid">
@@ -218,10 +218,10 @@ return header("Today",currentDate(),scopeControl())+choiceBanner()+
 ${categorySummary()}${deviceScope==="all"?deviceBreakdown():""}
 <button class="text-action activity-link" data-view="activity">View activity ${icon("arrow-right")}</button>
 </section>
-<section class="card pad hero-hobby" aria-label="Upcoming activity">
-<div class="hobby-top"><h2>Up next</h2><span class="hobby-icon">${icon(hobbyIcon(hobby))}</span></div>
-<div class="hobby-content"><h2 class="hobby-title">${hobby?esc(hobby.name):"Make time for something else"}</h2><p class="hobby-info">${hobby?hobbySchedule(hobby):"Add an activity you'd like more time for."}</p></div>
-<button class="btn secondary hobby-action" data-view="plan">Edit plan ${icon("arrow-up-right")}</button>
+<section class="card pad hero-hobby hobby-collection" aria-label="Your hobbies">
+<div class="hobby-top"><h2>Your hobbies</h2><button class="btn secondary hobby-edit" data-view="plan" aria-label="Edit hobbies">Edit ${icon("pencil")}</button></div>
+<p class="hobby-collection-intro">Make time for the things you enjoy.</p>
+<div class="hobby-tiles">${activeHobbies().map(h=>`<div class="hobby-tile"><span class="hobby-tile-icon" data-kind="${hobbyIcon(h)}">${icon(hobbyIcon(h))}</span><span>${esc(h.name)}</span></div>`).join("")||'<p class="inline-helper">Choose a few hobbies to make time for.</p>'}</div>
 </section></div>
 <section class="card pad limits-card"><div class="section-heading"><div><h2>Your apps</h2><p class="section-subtitle">Screen time by category.</p></div><button class="text-action" data-view="plan">Manage ${icon("arrow-right")}</button></div>
 ${targets().map(a=>`<div class="budget-today">${usageRow(a)}</div>`).join("")}${apps.length?`<div class="usage-list">${categories.map(c=>{const group=apps.filter(a=>a.category===c);return group.length?categoryGroup(c,group.map(a=>`<div class="usage-row">${appIcon(a)}<div class="row-main"><span class="row-title">${esc(a.name)}</span></div><span class="usage-value">${fmt(used(a))}</span></div>`).join("")):""}).join("")}</div>`:`<div class="empty-state"><h3>No limited apps here</h3><p>Choose an app in My plan, or switch devices.</p><button class="btn secondary" style="margin-top:16px" data-view="plan">Manage limits</button></div>`}
