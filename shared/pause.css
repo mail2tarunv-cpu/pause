@@ -657,3 +657,11 @@ body{background:var(--bg)}
 @media(max-width:360px){.onboarding-page .sort-buckets,.onboarding-page .reminder-buckets{grid-template-columns:1fr}.onboarding-page .app-bucket{min-height:100px}.onboarding-page .sort-app{min-height:48px}.onboarding-page .sort-app-name{font-size:.77rem}.onboarding-page .sort-app-name small{font-size:.7rem}.onboarding-page .welcome-visual{height:155px}.phone-connect-composition{gap:7px}.phone-connect-composition .connect-device{width:47px;height:86px}.phone-connect-composition img{max-width:74%}}
 @media(max-height:570px){.onboarding-page,.onboarding-page.phone-shell{align-items:flex-start;padding-top:54px}.onboarding-page .onboarding-shell,.onboarding-page.phone-shell .onboarding-shell{height:calc(100dvh - 72px)}.onboarding-page .welcome-visual,.onboarding-page .generated-connect{height:135px;margin-bottom:12px}.onboarding-page .onboard-footer{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.generated-connect.is-connecting .connect-artwork,.generated-connect.is-connecting .phone-connect-composition{animation:none}}
+
+/* Setup artwork: constrain replaced elements to their own layout track. */
+.onboarding-page .welcome-visual,.onboarding-page .generated-connect{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden;isolation:isolate;margin-bottom:28px}
+.onboarding-page .welcome-photo,.onboarding-page .connect-artwork,.onboarding-page .phone-connect-composition{min-width:0;min-height:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;align-self:center;justify-self:center}
+.onboarding-page .phone-connect-composition img{min-height:0;min-width:0;max-height:100%;object-fit:contain}
+.onboarding-page[data-setup-step="3"] .onboarding-title{color:#43543F}
+@media(min-width:1280px){.onboarding-page:not(.phone-shell)[data-setup-step="2"]{display:flex}.onboarding-page:not(.phone-shell)[data-setup-step="2"] .setup-rail{position:absolute;transform:translateY(-50%);width:190px}.onboarding-page:not(.phone-shell)[data-setup-step="2"] .onboarding-shell{transform:translateX(42px);width:min(100%,520px)}}
+@media(max-height:570px){.onboarding-page .welcome-visual,.onboarding-page .generated-connect{margin-bottom:16px}}
