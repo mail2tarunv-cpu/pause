@@ -700,3 +700,20 @@ body{background:var(--bg)}
 .hobby-tiles:has(>.hobby-tile:nth-child(5)) .hobby-tile-icon{width:44px;height:44px;border-radius:15px}
 .hobby-tiles:has(>.hobby-tile:nth-child(5)) .hobby-tile{padding:10px 6px;gap:7px}
 @container(max-width:220px){.hobby-tiles{grid-template-columns:1fr}.hobby-tile{flex-direction:row;justify-content:flex-start;padding:10px;min-height:64px}.hobby-tile-icon{width:42px;height:42px;border-radius:14px}}
+
+/* Quiet, system-inspired hobby grid — flat surfaces and a restrained palette. */
+.hero-hobby.hobby-collection{background:#FFFFFF;border-color:var(--border);container-type:inline-size}
+.hobby-collection .hobby-edit{background:#F4F4F2;border:0;border-radius:999px;color:#43543F;font-weight:600;min-height:32px;padding:6px 12px}
+.hobby-collection .hobby-edit:hover{background:#EAECE7}
+.hobby-collection-intro{color:var(--muted);margin:7px 0 16px}
+.hobby-collection .hobby-tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(92px,1fr));grid-auto-rows:auto;gap:8px;align-content:stretch;flex:1}
+.hobby-collection .hobby-tile{background:#F5F5F3;border:0;border-radius:16px;align-items:flex-start;justify-content:space-between;text-align:left;padding:14px;gap:10px;min-height:0}
+.hobby-collection .hobby-tile-icon{background:transparent!important;box-shadow:none;width:32px;height:32px;border-radius:0;color:#52644B}
+.hobby-collection .hobby-tile-icon svg{width:27px;height:27px;stroke-width:1.75}
+.hobby-collection .hobby-tile-icon[data-kind="pencil"]{color:#A66A4B}
+.hobby-collection .hobby-tile-icon[data-kind="camera"]{color:#706C87}
+.hobby-collection .hobby-tile-icon[data-kind="footprints"]{color:#527C75}
+.hobby-tile-label{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:.88rem;line-height:1.25;font-weight:600;overflow-wrap:anywhere}
+.hobby-tile-label small{font-size:.67rem;font-weight:400;color:#73766D}
+.hobby-more{margin-top:10px;align-self:flex-end}
+@container(max-width:220px){.hobby-collection .hobby-tile{padding:10px;flex-direction:column;align-items:flex-start;justify-content:space-between}.hobby-collection .hobby-tile-icon{width:26px;height:26px}.hobby-collection .hobby-tile-icon svg{width:23px;height:23px}.hobby-tile-label{font-size:.76rem}}
