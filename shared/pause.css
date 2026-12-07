@@ -683,3 +683,20 @@ body{background:var(--bg)}
 .sidebar .brand .brand-word{display:inline}
 @media(max-width:860px){.sidebar .brand .brand-word{font-size:.72rem;letter-spacing:.06em}}
 @media(max-width:360px){.hobby-tiles{grid-template-columns:1fr}}
+
+/* Editorial hobby shelf: artwork-like symbols, not floating action chips. */
+.hero-hobby.hobby-collection{background:radial-gradient(ellipse at 100% 0%,#F7D6BF 0%,transparent 66%),linear-gradient(145deg,#FCF8F1,#F3E8DB);container-type:inline-size}
+.hobby-collection .hobby-edit{background:transparent;border-color:#B8A99A66;border-radius:999px;min-height:34px;padding:6px 12px}
+.hobby-collection-intro{margin:8px 0 18px}
+.hobby-tiles{align-content:stretch;grid-auto-rows:minmax(94px,1fr);gap:10px}
+.hobby-tile{position:relative;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;padding:16px 8px;background:linear-gradient(155deg,#FFFFFFA6,#FFFFFF35);border:1px solid #FFFFFFB0;border-radius:20px;font-size:.83rem;font-weight:550;min-height:0}
+.hobby-tile-icon{width:clamp(48px,19cqw,76px);height:clamp(48px,19cqw,76px);border-radius:24px;box-shadow:inset 0 1px 1px #FFFFFFAA,0 5px 12px #69523C12;background:linear-gradient(145deg,#F0F3E8,#DCE4D1)}
+.hobby-tile-icon svg{width:52%;height:52%;stroke-width:1.45}
+.hobby-tile-icon[data-kind="pencil"],.hobby-tile-icon[data-kind="music"]{background:linear-gradient(145deg,#F9EBDE,#E9CFB8)}
+.hobby-tile-icon[data-kind="camera"],.hobby-tile-icon[data-kind="coffee"]{background:linear-gradient(145deg,#F6F0E5,#E6D8C2)}
+.hobby-tile-icon[data-kind="footprints"],.hobby-tile-icon[data-kind="cooking-pot"]{background:linear-gradient(145deg,#EDF3E9,#D4E3D7)}
+.hobby-tiles:has(>.hobby-tile:only-child){grid-template-columns:1fr}
+.hobby-tiles:has(>.hobby-tile:nth-child(5)){grid-auto-rows:minmax(100px,auto)}
+.hobby-tiles:has(>.hobby-tile:nth-child(5)) .hobby-tile-icon{width:44px;height:44px;border-radius:15px}
+.hobby-tiles:has(>.hobby-tile:nth-child(5)) .hobby-tile{padding:10px 6px;gap:7px}
+@container(max-width:220px){.hobby-tiles{grid-template-columns:1fr}.hobby-tile{flex-direction:row;justify-content:flex-start;padding:10px;min-height:64px}.hobby-tile-icon{width:42px;height:42px;border-radius:14px}}
