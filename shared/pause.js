@@ -264,11 +264,7 @@ return header("Settings","Preferences and devices")+
 <div class="settings-row"><div class="settings-copy"><strong>Ambient board</strong><p>${state.boardReminders?"Following this browser’s demo reminders.":"Optional · private messages only."}</p></div><button class="icon-button" data-action="board-settings" aria-label="Board settings">${icon("chevron-right")}</button></div>
 <div class="settings-row"><div class="settings-copy"><strong>Review onboarding</strong><p>Update the apps and activities you started with.</p></div><button class="icon-button" data-action="setup" aria-label="Review onboarding">${icon("arrow-up-right")}</button></div>
 </div></section></div>
-<details class="card pad spaced"><summary style="cursor:pointer;font-weight:650;min-height:44px">Preview tools</summary>
-<p class="detail-intro">For design testing only. These controls change sample data in this browser.</p>
-<div class="btn-group"><button class="btn secondary" data-action="simulate">Simulate app usage</button><button class="btn secondary" data-action="advance-snooze">Expire snoozes</button><button class="btn secondary" data-action="reminder" data-id="discord">Preview reminder</button><button class="btn ghost" data-action="reset">Reset demo</button></div>
-</details>
-<p class="footer-note">Preferences are stored in this browser. No account, cloud sync or other-app monitoring is active here.</p>`;
+`;
 }
 function categoryLimit(c){const p=c==="productivity",enabled=p?state.productiveBudgetEnabled:state.budgetEnabled,limit=p?state.productiveBudget:state.budget;return `<div class="category-group"><label class="reminder-check"><input type="checkbox" data-category-reminder="${c}" ${enabled?"checked":""}><span><strong>${categoryName(c)} apps</strong><small>Combined time across all apps in this list.</small></span></label><div class="form-field"><label for="category-limit-${c}">Daily reminder after</label><select id="category-limit-${c}" data-category-limit="${c}" ${enabled?"":"disabled"}>${[15,20,30,45,60,90,120,180,240,360,480,720,...(![15,20,30,45,60,90,120,180,240,360,480,720].includes(limit)?[limit]:[])].sort((a,b)=>a-b).map(n=>`<option value="${n}" ${limit===n?"selected":""}>${fmt(n)}</option>`).join("")}</select></div></div>`;}
 function onboarding(){
