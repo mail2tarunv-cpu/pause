@@ -717,3 +717,9 @@ body{background:var(--bg)}
 .hobby-tile-label small{font-size:.67rem;font-weight:400;color:#73766D}
 .hobby-more{margin-top:10px;align-self:flex-end}
 @container(max-width:220px){.hobby-collection .hobby-tile{padding:10px;flex-direction:column;align-items:flex-start;justify-content:space-between}.hobby-collection .hobby-tile-icon{width:26px;height:26px}.hobby-collection .hobby-tile-icon svg{width:23px;height:23px}.hobby-tile-label{font-size:.76rem}}
+
+/* Uniform solid hobby surfaces and monochrome symbols. */
+.hero-hobby.hobby-collection{background:#FFFFFF;background-image:none}
+.hobby-collection .hobby-tile,.hobby-collection .hobby-tile.hobby-suggested{background:#F2F3F0;background-image:none;box-shadow:none;color:#292A27}
+.hobby-collection .hobby-tile .hobby-tile-icon,.hobby-collection .hobby-tile .hobby-tile-icon[data-kind]{background:transparent!important;background-image:none!important;color:#52644B;box-shadow:none}
+.hobby-collection .hobby-tile-label{color:#292A27}
