@@ -665,3 +665,21 @@ body{background:var(--bg)}
 .onboarding-page[data-setup-step="3"] .onboarding-title{color:#43543F}
 @media(min-width:1280px){.onboarding-page:not(.phone-shell):is([data-setup-step="2"],[data-setup-step="3"],[data-setup-step="4"]){display:flex}.onboarding-page:not(.phone-shell):is([data-setup-step="2"],[data-setup-step="3"],[data-setup-step="4"]) .setup-rail{position:absolute;transform:translateY(-50%);width:190px}.onboarding-page:not(.phone-shell):is([data-setup-step="2"],[data-setup-step="3"],[data-setup-step="4"]) .onboarding-shell{transform:translateX(42px);width:min(100%,520px)}}
 @media(max-height:570px){.onboarding-page .welcome-visual,.onboarding-page .generated-connect{margin-bottom:16px}}
+
+/* Personal hobby collection — uses the existing warm dashboard gradient. */
+.hero-hobby.hobby-collection{gap:0;min-width:0}
+.hobby-collection .hobby-top{gap:12px;align-items:center}
+.hobby-collection .hobby-edit{min-height:36px;padding:7px 12px;border-radius:10px;background:#FFFFFF80;border-color:#DCCDC1;font-size:.8rem;flex:none}
+.hobby-edit svg{width:14px;height:14px}
+.hobby-collection-intro{font-size:.84rem;color:#65594F;margin:9px 0 20px;line-height:1.45}
+.hobby-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:center;flex:1}
+.hobby-tile{min-width:0;display:flex;align-items:center;gap:10px;background:#FFFFFF70;border:1px solid #FFFFFFAA;border-radius:15px;padding:10px;font-size:.85rem;font-weight:550;overflow-wrap:anywhere}
+.hobby-tile-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:#E5E9DB;color:#52644B}
+.hobby-tile-icon svg{width:20px;height:20px;stroke-width:1.65}
+.hobby-tile-icon[data-kind="pencil"],.hobby-tile-icon[data-kind="music"]{background:#F1DCCB;color:#8A563C}
+.hobby-tile-icon[data-kind="camera"],.hobby-tile-icon[data-kind="coffee"]{background:#EAE1D2;color:#78634D}
+.hobby-tile-icon[data-kind="footprints"],.hobby-tile-icon[data-kind="cooking-pot"]{background:#DCE7DE;color:#4D6855}
+.hobby-tiles>.inline-helper{grid-column:1/-1}
+.sidebar .brand .brand-word{display:inline}
+@media(max-width:860px){.sidebar .brand .brand-word{font-size:.72rem;letter-spacing:.06em}}
+@media(max-width:360px){.hobby-tiles{grid-template-columns:1fr}}
